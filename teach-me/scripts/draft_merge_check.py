@@ -50,21 +50,11 @@ def check(args):
     return result
 
 
-class Once(argparse.Action):
-    """Reject repeated logical arguments, including --name=value spellings."""
-    def __call__(self, parser, namespace, values, option_string=None):
-        if getattr(namespace, self.dest, None) is not None:
-            parser.error('duplicate argument: ' + option_string)
-        setattr(namespace, self.dest, values)
-
-
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     commands = parser.add_subparsers(dest='command', required=True)
     command = commands.add_parser('check', allow_abbrev=False)
-    for name in ('base', 'left', 'right', 'plan', 'expected-plan-sha256',
-                 'decisions', 'expected-decisions-sha256'):
-        command.add_argument('--' + name, required=True, action=Once)
+    merge.reviewed_arguments(command)
     args = parser.parse_args(argv)
     try:
         print(json.dumps(check(args), ensure_ascii=False))

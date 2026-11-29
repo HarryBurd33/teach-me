@@ -136,6 +136,20 @@ class PreflightTests(unittest.TestCase):
             with self.subTest(argument=key):
                 self.assertIn('duplicate argument', self.fail_cli(self.argv() + ['--' + key.replace('_', '-') + '=' + getattr(self.args, key)]))
 
+    def test_apply_cli_rejects_duplicate_and_abbreviated_reviewed_arguments(self):
+        output = str(self.root / 'output.json')
+        argv = ['apply', *self.argv()[1:], '--approve', '--output', output]
+        shortened = ['--expected-plan' if arg == '--expected-plan-sha256' else arg
+                     for arg in argv]
+        alternatives = (argv + ['--plan=' + self.args.plan],
+                        argv + ['--output=' + output], shortened)
+        before = self.snapshot()
+        for invalid in alternatives:
+            with self.subTest(argv=invalid), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+                merge.main(invalid)
+            self.assertEqual(error.exception.code, 2)
+            self.assertEqual(self.snapshot(), before)
+
     def test_required_hashes(self):
         for option in ('--expected-plan-sha256', '--expected-decisions-sha256'):
             argv = self.argv()
