@@ -138,6 +138,21 @@ class LearningData(unittest.TestCase):
         data,_=self.graph([node('A')],[chain('c',['A','X'],'Y')])
         self.assertEqual([n['id'] for n in data['nodes']],['A'])
         self.assertEqual(len(data['warnings']),2)
+    def test_graph_jsonl_preserves_unicode_separators_inside_strings(self):
+        statement = 'First line\u2028Second line\u2029Second paragraph'
+        records = [node('A', statement=statement), node('B')]
+        raw = ('\r\n'.join(json.dumps(record, ensure_ascii=False) for record in records) + '\r\n').encode('utf-8')
+        nodes = self.root / 'nodes.jsonl'
+        nodes.write_bytes(raw)
+        chains = self.write('chains.jsonl', [chain('support', ['A'], 'B')], True)
+        out = self.root / 'report.json'
+        self.cli('graph', '--nodes', nodes, '--chains', chains, '--output', out)
+        report = json.loads(out.read_text(encoding='utf-8'))
+        self.assertEqual(report['nodes'][0]['statement'], statement)
+        self.assertEqual(report['chains'][0]['premises'], ['A'])
+        self.assertEqual(report['source_files'][0]['sha256'], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(nodes.read_bytes(), raw)
+
     def test_graph_version_and_malformed_line(self):
         n=self.write('nodes.jsonl',[node('A')],True);c=self.write('chains.jsonl',[],True);f=self.write('format.json',{'version':3})
         self.cli('graph','--nodes',n,'--chains',c,'--format',f,'--output',self.root/'out.json',ok=False)
