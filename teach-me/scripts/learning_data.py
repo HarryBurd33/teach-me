@@ -91,7 +91,9 @@ def source(value, jsonl=False):
     path, raw = read_bytes(value)
     if jsonl:
         try:
-            lines = raw.decode('utf-8').splitlines()
+            # Only LF separates JSONL records. A trailing CR is JSON whitespace,
+            # while Unicode line and paragraph separators can be part of strings.
+            lines = raw.decode('utf-8').split('\n')
         except UnicodeError as exc:
             raise DataError('Source is not UTF-8: ' + str(exc))
         data = [decode(line, path.name + ':' + str(n))

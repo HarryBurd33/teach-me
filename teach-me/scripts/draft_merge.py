@@ -225,16 +225,29 @@ def apply(args):
     return result
 
 
+class Once(argparse.Action):
+    """Reject repeated logical arguments, including --name=value spellings."""
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest, None) is not None:
+            parser.error('duplicate argument: ' + option_string)
+        setattr(namespace, self.dest, values)
+
+
+def reviewed_arguments(command):
+    for name in ('base', 'left', 'right', 'plan', 'expected-plan-sha256',
+                 'decisions', 'expected-decisions-sha256'):
+        command.add_argument('--' + name, required=True, action=Once)
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     commands = parser.add_subparsers(dest='command', required=True)
-    p = commands.add_parser('plan')
+    p = commands.add_parser('plan', allow_abbrev=False)
     for name in ('base', 'left', 'right', 'output'):
-        p.add_argument('--' + name, required=True)
-    p = commands.add_parser('apply')
-    for name in ('base', 'left', 'right', 'plan', 'expected-plan-sha256', 'decisions',
-                 'expected-decisions-sha256', 'output'):
-        p.add_argument('--' + name, required=True)
+        p.add_argument('--' + name, required=True, action=Once)
+    p = commands.add_parser('apply', allow_abbrev=False)
+    reviewed_arguments(p)
+    p.add_argument('--output', required=True, action=Once)
     p.add_argument('--approve', action='store_true')
     args = parser.parse_args(argv)
     try:

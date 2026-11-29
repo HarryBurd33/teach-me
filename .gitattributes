@@ -1,0 +1,2 @@
+# Keep the published evidence hashes stable across Git checkouts.
+/validation/** text=auto eol=lf

@@ -8,7 +8,7 @@ The version sections below preserve historical capabilities and evidence.
 
 # Teach-me
 
-A portable Codex learning skill with researched teaching, practice, local records and optional executable tools. Current release: **v0.10.0**. See [capabilities, validation and remaining work](docs/V0.10.0.md).
+A portable Codex learning skill with researched teaching, practice, local records and optional executable tools. The [v0.10.0 release report](docs/V0.10.0.md) documents the earlier same-base draft merge workflow.
 
 ## Install and use
 
