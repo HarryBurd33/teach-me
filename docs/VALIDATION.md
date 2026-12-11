@@ -1,3 +1,7 @@
+# v0.12.0 validation
+
+The [v0.12.0 release report](V0.12.0.md) describes the local contract tests, which check how the skill routes Socratic requests, distinguishes evidence quality, and records progress using the existing journey schema.
+
 # Current v0.11.0 verification
 
 512 candidate/installed checks and 51 matching skill files; native discovery in two directories and rollback v0.10 verified. [Current report](V0.11.0.md) and [roadmap](ROADMAP.md). Actual remote CI/download results appear in the tagged release notes. Historical results below retain their original scope.

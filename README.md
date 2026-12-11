@@ -1,14 +1,16 @@
-# Teach-me v0.11.0
+# Teach-me v0.12.0
 
-This release adds [read-only merge preflight](teach-me/references/draft-merge-check.md). Check reviewed choices before creating a merged draft; inspect the exact prospective draft hash, size, counts and changed IDs. Incompatible combinations refuse without writing output. Apply retains independent review and validation.
+Ask for [Socratic practice](teach-me/references/socratic-practice.md) to work through one question at a time. Ask for a hint or a direct answer at any point. For a longer drill, use a progress map tied to the learner’s work, then check retention or transfer with fresh cases.
 
-[Current release report](docs/V0.11.0.md) · [Limitations roadmap](docs/ROADMAP.md) · [Install and use](teach-me/README.md).
+[Current release report](docs/V0.12.0.md) · [Limitations roadmap](docs/ROADMAP.md) · [Install and use](teach-me/README.md).
 
 The version sections below preserve historical capabilities and evidence.
 
 # Teach-me
 
 A portable Codex learning skill with researched teaching, practice, local records and optional executable tools. The [v0.10.0 release report](docs/V0.10.0.md) documents the earlier same-base draft merge workflow.
+
+Version 0.11.0 added [read-only merge preflight](teach-me/references/draft-merge-check.md). Check reviewed choices before creating a merged draft and inspect the prospective draft hash, size, counts and changed IDs. Apply retains independent review and validation. [v0.11.0 release report](docs/V0.11.0.md).
 
 ## Install and use
 
@@ -20,6 +22,7 @@ Keep the complete folder. For an update, compare and preserve an existing custom
 
 ```text
 $teach-me Teach me gradient descent. I know algebra but not calculus.
+$teach-me Quiz me on conditional probability, one question at a time.
 $teach-me Give me mixed practice without naming the method first. Track hints used.
 $teach-me Teach me harness engineering through a tiny parser project. Save my journey here.
 $teach-me Use the bundled native-v1 reader on these selected exports and make a local map.
@@ -37,7 +40,7 @@ $teach-me Compare these two graph drafts from the same base, show conflicts, and
 $teach-me Resume the algebra journey at /path/to/workspace/learning/algebra.
 ```
 
-Only a topic is needed. The tutor starts with useful teaching or a small diagnostic, then adapts to actual answers. Diagnostic, teaching, practice and review modes keep prerequisite repair and independent application distinct. Ask for hints, a different explanation or a full solution. Quick facts and ordinary work requests do not automatically become curricula.
+Only a topic is needed. The tutor starts with useful teaching or a small diagnostic, then adapts to actual answers. Diagnostic, teaching, practice, Socratic tutoring and review modes keep prerequisite repair and independent application distinct. Ask for hints, a different explanation or a full solution. Quick facts and ordinary work requests do not automatically become curricula.
 
 ## Included workflows
 
@@ -85,13 +88,13 @@ python3 -m unittest discover -s tests -v
 python3 scripts/check_release.py
 ```
 
-The v0.7.0 suite adds historical-import and interrupted-removal recovery cases to all prior regressions. The expanded suite covers original progress behavior, native data semantics, hostile markup, archive attacks, competing writers, failure recovery and bounded process execution. [Current results and limitations](docs/V0.7.0.md) distinguish software tests, browser checks, model examples and real human outcomes. [Historical v0.6.0](docs/V0.6.0.md), [v0.5.0](docs/V0.5.0.md), [v0.4.0](docs/V0.4.0.md), [v0.3.0](docs/V0.3.0.md), [v0.2.0](docs/V0.2.0.md) and earlier evidence retain their original partials and limits. CI checks Linux Python 3.9/3.12/3.14 and macOS Python 3.14; Windows process-tree cleanup is not validated by that matrix.
+The suite covers original progress behavior, native data semantics, hostile markup, archive attacks, competing writers, failure recovery and bounded process execution. [Current results and limits](docs/V0.12.0.md) describe the Socratic contract checks. [Historical v0.7.0](docs/V0.7.0.md), [v0.6.0](docs/V0.6.0.md), [v0.5.0](docs/V0.5.0.md), [v0.4.0](docs/V0.4.0.md), [v0.3.0](docs/V0.3.0.md), [v0.2.0](docs/V0.2.0.md) and earlier evidence retain their original scope. CI checks Linux Python 3.9/3.12/3.14 and macOS Python 3.14. Windows process-tree cleanup is outside that matrix.
 
 Keep learner records, credentials and private transcripts out of contributions. Use synthetic fixtures, preserve evidence distinctions and run the documented checks. [Foundation inspection](docs/FOUNDATIONS.md) and [source provenance](teach-me/references/research.md) explain reference rights and implementation scope.
 
 ## License
 
-The original instructions, templates, code and tests are under the [MIT License](LICENSE). LearnHarness's inspected skill/readers are AGPL-3.0-only and are not bundled or relicensed; the new adapter is an original implementation of documented format facts. Referenced projects retain their own rights. No affiliation with OpenAI or those projects is implied.
+The original instructions, templates, code and tests are under the [MIT License](LICENSE). The [Socratic practice guide](teach-me/references/socratic-practice.md) adapts Jane Street Group’s MIT-licensed Socratic Tutor, with its copyright notice included. LearnHarness's inspected skill/readers are AGPL-3.0-only and are not bundled or relicensed; the new adapter is an original implementation of documented format facts. Referenced projects retain their own rights. No affiliation with OpenAI or those projects is implied.
 
 ## Offline graph editing
 

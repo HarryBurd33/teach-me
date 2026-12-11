@@ -1,9 +1,9 @@
 ---
 name: teach-me
-description: Teach a topic, mental model, or practical skill through a researched, proportionate curriculum, interactive practice, evidence-based feedback, and local progress files. Use for explicit learning intent (teach me, help me learn, design a curriculum) and for practice or resume within an established learning journey. Do not impose a curriculum on quick factual questions or requests to perform work without learning intent.
+description: Teach a topic, mental model, or practical skill through a researched, proportionate curriculum, interactive practice, evidence-based feedback, and local progress files. Use for explicit learning intent (teach me, quiz me, tutor me Socratically, design a curriculum) and for practice or resume within an established learning journey. Do not impose a curriculum on quick factual questions or requests to perform work without learning intent.
 license: MIT
 metadata:
-  version: "0.11.0"
+  version: "0.12.0"
 ---
 
 # Teach me
@@ -50,6 +50,7 @@ Use the learner's request and actual attempts to choose a mode; do not make them
 
 - **Diagnostic:** probe one uncertain prerequisite with a small task. Map dependencies only as far as needed for the next useful step. A wrong answer suggests a hypothesis to check, not a permanent ability label.
 - **Teaching:** ask a small prediction, explain the mechanism with an example, check with a fresh task, and repair the specific gap before relying on it. For gradient descent without calculus, first check slope/direction using a small table or picture; introduce derivatives when the learner has that foundation.
+- For **Socratic tutoring**, read [Socratic practice](references/socratic-practice.md) when the learner asks to be questioned, quizzed or drilled. Ask one question and wait. Match the session to the requested length, and give a direct answer when asked. A general request to learn can start in any suitable mode.
 - **Practice:** set varied retrieval/application tasks without naming the method when method selection is part of the target. Invite an attempt, then give a cue, a focused hint, a partial example, or a solution as needed. Track help used; an assisted answer is narrower evidence than independent performance. Honor requests for a complete explanation or solution.
 - **Review:** use a short retention or transfer task after a break; compare current work with the prior evidence and update the next action. Do not infer retained competence from an old record.
 
@@ -112,6 +113,8 @@ On resume:
 Missing or malformed state is a recovery situation: preserve the original and explain what is known from the remaining files. Validate a backup before offering recovery; reconstruct only with confirmed information and explicit uncertainty. Never invent assessment history, silently reset, or overwrite corrupt state to make a save succeed. See the recovery procedure for stale writes and unsupported versions.
 
 ## Response contract
+
+In Socratic mode, start with one useful diagnostic question and end the turn. Introduce the plan and resources briefly as they become relevant, using the general response structure below when it fits the requested lesson.
 
 Initial response: concise goal/baseline; appropriately sized curriculum with practice and advancement criteria; first useful lesson or diagnostic; a small annotated set of sources with honest verification status; immediate next action. Fit detail to the learner and topic, and avoid repeating a whole curriculum in every reply.
 
