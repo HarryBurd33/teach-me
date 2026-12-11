@@ -1,6 +1,6 @@
 # teach-me
 
-Version **0.11.0**. A portable, text-first learning skill for researched curricula, adaptive tutoring, and local save/resume. Start with a topic; receive a proportionate plan and a first useful lesson or diagnostic. It supports concepts, mental models, programming, music, and coach-supported physical-skill planning.
+Version **0.12.0**. A portable, text-first learning skill for researched curricula, adaptive tutoring, and local save/resume. Start with a topic; receive a proportionate plan and a first useful lesson or diagnostic. It supports concepts, mental models, programming, music, and coach-supported physical-skill planning.
 
 ## Use
 
@@ -9,6 +9,7 @@ The examples below describe independent learners; their equipment and availabili
 - “Teach me Cramer's rule; I know basic algebra.”
 - “Help me learn piano. I have a keyboard and 15 minutes daily.”
 - “Help me learn how databases work by building one.”
+- “Quiz me on conditional probability, one question at a time.” In [Socratic practice](references/socratic-practice.md), you can ask for a hint, a direct answer, or your progress on each skill.
 - “Resume the algebra journey in this workspace.”
 
 “What is a determinant?” remains a short factual answer. “Build a website” remains a work request unless learning intent is added.
@@ -29,7 +30,7 @@ For example: `$teach-me Teach me probability. I know basic algebra and have 20 m
 - `$teach-me Teach me harness engineering with a tiny parser project. Save one feature, its check, and tomorrow’s handoff in this workspace.`
 - `$teach-me Review this selected LearnHarness export read-only and suggest a fresh diagnostic.`
 
-The tutor can switch among diagnostic, teaching, practice and review modes. Optional knowledge, practice and project records sit beside existing progress files. Read [learning-harness guidance](references/learning-harness.md) and [engineering guidance](references/harness-engineering.md).
+The tutor can switch among diagnostic, teaching, practice, Socratic tutoring and review modes. Optional knowledge, practice and project records sit beside existing progress files. Read [learning-harness guidance](references/learning-harness.md) and [engineering guidance](references/harness-engineering.md).
 
 The optional tools use original Python 3.9+ standard-library code:
 

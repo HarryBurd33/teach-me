@@ -6,7 +6,11 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
+RELEASE = '0.12.0'
+CANDIDATE_MANIFEST = f'validation/v{RELEASE}/candidate-manifest.json'
 REQUIRED = [
+    f'docs/V{RELEASE}.md', 'teach-me/README.md', 'teach-me/references/socratic-practice.md',
+    'tests/test_v12_socratic_contract.py', CANDIDATE_MANIFEST,
     'docs/V0.11.0.md', 'docs/ROADMAP.md', 'teach-me/scripts/draft_merge_check.py', 'teach-me/references/draft-merge-check.md', 'tests/test_draft_merge_check.py', 'tests/test_v11_contract.py', 'browser-tests/draft-merge-preflight.spec.js',
     'README.md', 'LICENSE', 'teach-me/SKILL.md', 'teach-me/LICENSE',
     'teach-me/references/domains.md', 'teach-me/references/research.md',
@@ -50,10 +54,13 @@ def check():
     license_text = (ROOT / 'LICENSE').read_text(encoding='utf-8')
     assert license_text.startswith('MIT License\n'), 'Root license is not MIT'
     assert license_text == (ROOT / 'teach-me/LICENSE').read_text(encoding='utf-8')
+    assert 'Copyright (c) 2026 Jane Street Group, LLC <opensource-contacts@janestreet.com>' in license_text
     skill = (ROOT / 'teach-me/SKILL.md').read_text(encoding='utf-8')
     assert skill.startswith('---\nname: teach-me\n'), 'Skill metadata/name mismatch'
     assert 'license: MIT\n' in skill.split('---', 2)[1]
-    assert 'version: "0.11.0"' in skill.split('---', 2)[1], 'Release version mismatch'
+    assert f'version: "{RELEASE}"' in skill.split('---', 2)[1], 'Release version mismatch'
+    assert (ROOT / 'README.md').read_text(encoding='utf-8').startswith(f'# Teach-me v{RELEASE}\n')
+    assert f'Version **{RELEASE}**.' in (ROOT / 'teach-me/README.md').read_text(encoding='utf-8')
     schema = json.loads((ROOT / 'teach-me/references/progress.schema.json').read_text())
     assert schema['$id'] == 'urn:teach-me:progress:v1'
     links = 0
@@ -136,8 +143,15 @@ def check():
         assert not item.is_symlink() and item.is_file()
         assert evidence.resolve() in item.resolve().parents
         assert hashlib.sha256(item.read_bytes()).hexdigest() == record['published_sha256'], 'Published evidence hash mismatch: ' + name
+    skill_dir = ROOT / 'teach-me'
+    declared = json.loads((ROOT / CANDIDATE_MANIFEST).read_text(encoding='utf-8'))
+    actual = {path.relative_to(skill_dir).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+              for path in files if skill_dir in path.parents}
+    assert actual.keys() == declared.keys(), 'Candidate manifest file mismatch: ' + ', '.join(sorted(actual.keys() ^ declared.keys()))
+    for name, digest in actual.items():
+        assert digest == declared[name], 'Candidate manifest hash mismatch: ' + name
     print(json.dumps({'release': 'pass', 'files_checked': len(files),
-                      'relative_links_checked': links, 'license': 'MIT'}))
+                      'relative_links_checked': links, 'skill_files_hashed': len(actual), 'license': 'MIT'}))
 
 
 if __name__ == '__main__':
